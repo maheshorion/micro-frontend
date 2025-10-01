@@ -1,0 +1,45 @@
+<div class="d-flex align-items-center gap-4 ms-auto">
+  <!-- Language Selector -->
+  <div class="dropdown">
+    <button
+      class="btn btn-light border d-flex align-items-center gap-2 px-3 py-2 dropdown-toggle"
+      type="button"
+      data-bs-toggle="dropdown"
+      aria-expanded="false"
+    >
+      <i class="bi bi-translate"></i>
+      <span>{{ selectedLang.name }} ({{ selectedLang.code }})</span>
+    </button>
+
+    <div
+      class="dropdown-menu shadow-lg rounded-3 mt-2 p-2"
+      style="max-height: 400px; overflow-y: auto; min-width: 300px"
+    >
+      <!-- Search box -->
+      <div class="sticky-top bg-white pb-2">
+        <input
+          type="text"
+          class="form-control form-control-sm mb-2"
+          placeholder="Search language..."
+          [(ngModel)]="languageSearch"
+        />
+      </div>
+
+      <!-- Languages list -->
+      <ul class="list-unstyled mb-0">
+        @for (lang of languages | languageFilter: languageSearch; track
+        lang.code) {
+        <li>
+          <a
+            class="dropdown-item d-flex justify-content-between align-items-center"
+            (click)="changeLanguage(lang)"
+          >
+            <span>{{ lang.name }} ({{ lang.code }})</span>
+            <span class="fi fi-{{ lang.code | slice : 0 : 2 }}"></span>
+          </a>
+        </li>
+        }
+      </ul>
+    </div>
+  </div>
+</div>

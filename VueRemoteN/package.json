@@ -1,0 +1,21 @@
+{
+  "name": "vue-remote-app",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "node ./build.mjs --watch",
+    "build": "node ./build.mjs",
+    "preview": "http-server dist -p 3003 -c-1 --cors"
+  },
+  "dependencies": {
+    "vue": "^3.5.22"
+  },
+  "devDependencies": {
+    "@softarc/native-federation": "^3.3.5",
+    "@softarc/native-federation-esbuild": "^3.3.5",
+    "@vue/compiler-sfc": "^3.5.22",
+    "esbuild": "^0.21.5",
+    "http-server": "^14.1.1",
+    "unplugin-vue": "^7.0.1"
+  }
+}

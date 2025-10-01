@@ -1,0 +1,8 @@
+{
+    "workbench.colorCustomizations": {
+        "activityBar.background": "#18178B",
+        "titleBar.activeBackground": "#2120C2",
+        "titleBar.activeForeground": "#FAFAFE"
+    },
+    "window.title": "Remote-App-One | ${activeEditorShort}"
+}

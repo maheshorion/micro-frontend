@@ -1,0 +1,16 @@
+.heading {
+    color: #9e0101;
+}
+
+.chip {
+    border: 1px solid;
+    padding: 3px 10px;
+    margin: 0px 10px 5px 0px;
+    border-radius: 10px;
+}
+
+.selected {
+    border-color: #9e0101 !important;
+    background-color: #9e0101;
+    color: white;
+}

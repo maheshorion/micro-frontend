@@ -1,0 +1,37 @@
+<div class="card p-2 m-2 h-100">
+  <div class="d-flex justify-content-between">
+    <p class="fw-bolder heading m-0">
+      <i class="bi bi-shuffle"></i>
+      <ng-container *transloco="let t">
+        {{ t("claraEngagement.claraEngagement", { number: "1" }) }}
+      </ng-container>
+    </p>
+    <i class="bi" [ngClass]="[
+         isStarred ? 'bi-star-fill text-warning' : 'bi-star',
+         'cursor-pointer'
+       ]" (click)="isStarred = !isStarred">
+    </i>
+    </div>
+  <p>
+    {{ "claraEngagement.planExecuteAndTrackAuditWorkpapersAcrossTheLifecycle" | transloco }}
+  </p>
+  <div>
+    <span class="chip">{{ "claraEngagement.engagement" | transloco }}</span>
+    <span class="chip selected">{{ "claraEngagement.workflow" | transloco }}</span>
+    <span class="chip selected">{{ "claraEngagement.workpapers" | transloco }}</span>
+  </div>
+  <ul class="list">
+    @for (engagement of user?.engagements; track engagement) {
+    <li>
+      <a [href]="engagement?.link" target="_blank">{{engagement?.name}}</a>
+    </li>
+    }
+  </ul>
+  <div class="d-flex align-items-center justify-content-between mt-3">
+    <p class="m-0">{{ "claraEngagement.accessPartnerManagerSeniorStaff" | transloco }}</p>
+    <a href="http://localhost:4201/home" target="_blank">
+      <button class="btn btn-primary">{{ "claraEngagement.exploreMore" | transloco }} <i
+          class="bi bi-arrow-up-right-square"></i></button>
+    </a>
+  </div>
+</div>

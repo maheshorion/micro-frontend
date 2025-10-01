@@ -1,0 +1,8 @@
+{
+    "workbench.colorCustomizations": {
+        "activityBar.background": "#1D3301",
+        "titleBar.activeBackground": "#284802",
+        "titleBar.activeForeground": "#F1FEE0"
+    },
+    "window.title": "Host-App | ${activeEditorShort}"
+}

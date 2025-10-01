@@ -1,0 +1,27 @@
+{
+  "name": "react-remote-one",
+  "shared": [
+    {
+      "packageName": "react",
+      "outFileName": "react.dLiGjkxTS8.js",
+      "requiredVersion": "auto",
+      "singleton": true,
+      "strictVersion": true,
+      "version": "19.1.1"
+    },
+    {
+      "packageName": "react-dom",
+      "outFileName": "react_dom.cf-N1tWFt4.js",
+      "requiredVersion": "auto",
+      "singleton": true,
+      "strictVersion": true,
+      "version": "19.1.1"
+    }
+  ],
+  "exposes": [
+    {
+      "key": "./App",
+      "outFileName": "App-VOZNCGKR.js"
+    }
+  ]
+}

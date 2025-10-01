@@ -1,0 +1,25 @@
+.heading {
+    color: #7c00d0;
+}
+
+.chip {
+    border: 1px solid;
+    padding: 3px 10px;
+    margin: 0px 10px 5px 0px;
+    border-radius: 10px;
+}
+
+.selected {
+    background-color: var(--btn-secondary-bg,#7c00d0) !important;
+    border-color: var(--btn-secondary-border,#7c00d0) !important;
+    color: var(--btn-secondary-text,white);
+}
+
+.card {
+    background-color: var(--bg-color, #121212) !important;
+    color: var(--text-color, #f5f5f5) !important;
+}       
+
+.heading {
+    color: var(--heading-color,#7c00d0);
+}

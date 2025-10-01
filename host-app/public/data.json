@@ -1,0 +1,62 @@
+[
+    {
+        "id": 1,
+        "fullName": "Admin",
+        "logoName": "AD",
+        "notifications": [
+            "✅ Audit Complete – Your Digital Gateway audit has been successfully completed. Review the report for details.",
+            "🔍 Audit in Progress – We’re currently auditing your Digital Gateway. You’ll be notified once it’s done.",
+            "⚠️ Audit Alert – Issues were detected during the Digital Gateway audit. Please check the summary for action items."
+        ],
+        "activities": [
+            "👤 User Login – A user successfully signed in to the Digital Gateway.",
+            "📥 Report Downloaded – An audit report was downloaded from the system.",
+            "📝 Settings Updated – Audit configuration or preferences were modified."
+        ],
+        "isFirstAppVisible": true,
+        "isSecondAppVisible": true,
+        "isThirdAppVisible": true,
+        "isFourthAppVisible": true,
+        "engagements": [
+            {
+                "id": 1,
+                "name": "Admin Engagement 1",
+                "link": "http://localhost:4201/engagement?userId=1&engageId=1",
+                "content": "<h2>Engagement: Clara Engagement (1)</h2><p class=\"text-muted\">Detailed view of Clara's engagement metrics, APIs, controls, and activity.</p><hr><h5>Overview</h5><p>This engagement represents the integration and monitoring of Clara's reporting platform within your ecosystem. It includes reporting dashboards, APIs, cataloged controls, and audit activities.</p><h6><i class=\"bi bi-bar-chart-line\"></i> Dashboard Usage</h6><ul><li>Active Users: 58</li><li>Reports Generated: 143 this week</li><li>Avg. Load Time: 1.2s</li></ul>"
+            },
+            {
+                "id": 2,
+                "name": "Admin Engagement 2",
+                "link": "http://localhost:4201/engagement?userId=1&engageId=2",
+                "content": "<h2>Engagement: KPMG Controls Catalog (2)</h2><p class=\"text-muted\">Detailed view of KPMG's control catalog metrics, updates, and compliance status.</p><hr><h5>Overview</h5><p>This engagement focuses on cataloging and managing internal controls aligned with regulatory requirements. It includes control updates, audit trails, and compliance tracking.</p><h6><i class=\"bi bi-shield-check\"></i> Compliance Summary</h6><ul><li>Total Controls: 150</li><li>Recently Updated: 12</li><li>Compliance Status: <span class=\"chip selected\">Compliant</span></li></ul>"
+            }
+        ]
+    },
+    {
+        "id": 2,
+        "fullName": "User",
+        "logoName": "US",
+        "notifications": [
+            "📊 Audit Report Ready – Your Digital Gateway audit results are now available. View insights and recommendations.",
+            "⏳ Audit Scheduled – A new Digital Gateway audit has been scheduled. We’ll keep you updated on its progress.",
+            "🛡️ Security Check Passed – The Digital Gateway audit shows no critical issues. Everything looks good!"
+        ],
+        "activities": [
+            "🔄 Audit Initiated – A new Digital Gateway audit was started.",
+            "📤 Report Shared – An audit report was shared with other team members.",
+            "🛠️ System Maintenance – Scheduled maintenance was performed on the Digital Gateway."
+        ],
+        "isFirstAppVisible": true,
+        "isSecondAppVisible": true,
+        "isThirdAppVisible": true,
+        "isFourthAppVisible": false,
+        "engagements": [
+            {
+                "id": 1,
+                "name": "User Engagement 1",
+                "link": "http://localhost:4201/engagement?userId=2&engageId=1",
+                "content": "<h2>Engagement: Clara APIs (3)</h2><p class=\"text-muted\">In-depth insights into Clara API performance, usage statistics, and error rates.</p><hr><h5>Overview</h5><p>This engagement monitors the Clara APIs, tracking endpoint performance, request volumes, and system health to ensure seamless integration.</p><h6><i class=\"bi bi-code-slash\"></i> API Performance Metrics</h6><ul><li>Total Requests: 12,000+</li><li>Average Response Time: 320ms</li><li>Error Rate: 0.02%</li></ul>"
+            }
+        ]
+    }
+]

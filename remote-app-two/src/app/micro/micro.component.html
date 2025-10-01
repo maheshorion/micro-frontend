@@ -1,0 +1,29 @@
+<div class="card p-2 m-2 h-100">
+  <div class="d-flex justify-content-between">
+    <p class="fw-bolder heading m-0">
+      <i class="bi bi-back"></i>
+      KCC (KPMG {{ "kcc.controlsCatalog" | transloco }})
+    </p>
+    <i class="bi" [ngClass]="[
+         isStarred ? 'bi-star-fill text-warning' : 'bi-star',
+         'cursor-pointer'
+       ]" (click)="isStarred = !isStarred">
+    </i>
+    </div>
+  <p>
+    {{ "kcc.centralizedControlsCatalogWithMappingsToStandardsAndAuditProcedures" | transloco }}
+  </p>
+  <div>
+    <span class="chip">{{ "kcc.quality" | transloco }}</span>
+    <span class="chip selected">{{ "kcc.controls" | transloco }}</span>
+    <span class="chip selected">{{ "kcc.catalog" | transloco }}</span>
+  </div>
+  <div class="d-flex align-items-center justify-content-between mt-3">
+    <p class="m-0">
+      {{ "kcc.accessPartnerManagerSeniorStaff" | transloco }}
+    </p>
+    <a href="http://localhost:4202/home" target="_blank">
+      <button class="btn btn-primary">Explore more <i class="bi bi-arrow-up-right-square"></i></button>
+    </a>
+  </div>
+</div>

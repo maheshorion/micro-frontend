@@ -1,0 +1,24 @@
+<div class="sidebar" [class.collapsed]="!isExpanded">
+
+  <div class="toggle-btn" (click)="toggleSidebar()" [class.expanded]="isExpanded" 
+       [class.collapsed]="!isExpanded">
+    <i class="bi fs-4" [ngClass]="isExpanded ? 'bi-chevron-left' : 'bi-chevron-right'"></i>
+  </div>
+
+  <ul>
+    <li>
+      <i class="bi bi-globe fs-4"></i>
+      <span *ngIf="isExpanded"><app-locale-selector></app-locale-selector></span>
+    </li>
+    <li>
+      <i class="bi bi-circle-half fs-4"></i>
+      <div *ngIf="isExpanded">
+        <select name="theme" id="theme-dropdown" [(ngModel)]="currentTheme" (change)="onThemeChange($event)">
+          <option value="Light">Light</option>
+          <option value="Dark">Dark</option>
+        </select>
+      </div>
+    </li>
+  </ul>
+</div>
+

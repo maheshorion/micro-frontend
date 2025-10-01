@@ -1,0 +1,36 @@
+.heading {
+    color: rgb(34, 139, 34);
+}
+
+.chip {
+    border: 1px solid;
+    padding: 3px 10px;
+    margin: 0px 10px 5px 0px;
+    border-radius: 10px;
+}
+
+.selected {
+    background-color: var(--btn-secondary-bg,seagreen) !important;
+    border-color: var(--btn-secondary-border,seagreen) !important;
+    color: var(--btn-secondary-text,white);
+}
+
+.card {
+    background-color: var(--bg-color, #121212) !important;
+    color: var(--text-color, #f5f5f5) !important;
+}       
+
+.heading {
+    color: var(--heading-color,seagreen);
+}
+
+.list {
+    list-style-type: none;
+    margin-top: 10px;
+    padding: 0;
+
+    a {
+        text-decoration: none;
+        font-weight: bold;
+    }
+}

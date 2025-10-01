@@ -1,0 +1,8 @@
+{
+  "remote-app-one": "http://localhost:4201/remoteEntry.json",
+  "remote-app-two": "http://localhost:4202/remoteEntry.json",
+  "remote-app-three": "http://localhost:4203/remoteEntry.json",
+  "remote-app-four": "http://localhost:4204/remoteEntry.json",
+  "mfe1": "http://127.0.0.1:3001/remoteEntry.json",
+  "vueRemoteApp": "http://localhost:3003/remoteEntry.json"
+}
