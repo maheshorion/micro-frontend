@@ -1,4 +1,4 @@
-// build.mjs - Native Federation + esbuild + Vue (remote-first previewable)
+
 import * as esbuild from 'esbuild';
 import fs from 'fs';
 import path from 'path';
@@ -31,11 +31,11 @@ function writeIndexHtml() {
   fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf8');
 }
 
-// 1) Build federation artefacts (exposes)
+
 await federationBuilder.init({
   options: {
     workspaceRoot: __dirname,
-    outputPath: 'dist', // relative to avoid double path issue
+    outputPath: 'dist', 
     federationConfig: 'federation.config.cjs',
     tsConfig: path.join(__dirname, 'tsconfig.json'),
     verbose: true,
@@ -52,18 +52,18 @@ await federationBuilder.init({
       sourcemap: true,
       target: 'esnext',
       logLevel: 'info',
-      plugins: [], // exposes are plain JS
-      loader: { '.js': 'js', '.css': 'css' }
+      plugins: [vue()],
+      loader: { '.js': 'js', '.ts': 'ts', '.css': 'css' }
     }
   },
   adapter: esBuildAdapter
 });
 
-// 2) Preview build (bundle Vue; DO NOT mark it external)
+
 const appBuild = {
   entryPoints: ['src/main.js'],
   outdir: outDir,
-  entryNames: 'main', // stable name so index.html can point to it
+  entryNames: 'main', 
   bundle: true,
   format: 'esm',
   splitting: true,
@@ -73,9 +73,8 @@ const appBuild = {
   define: {
     'process.env.NODE_ENV': JSON.stringify(isWatch ? 'development' : 'production')
   },
-  // IMPORTANT: don't set "external" here — we want vue bundled for preview
   plugins: [vue()],
-  loader: { '.vue': 'ts', '.css': 'css' }
+  loader: { '.js': 'js', '.ts': 'ts', '.css': 'css' }
 };
 
 if (isWatch) {

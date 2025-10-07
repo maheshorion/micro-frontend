@@ -1,9 +1,13 @@
-import { Component, ComponentRef, OnDestroy, OnInit, Renderer2, ViewChild, ViewContainerRef, ElementRef } from '@angular/core';
+import {
+  Component, ComponentRef, OnDestroy, OnInit,
+  Renderer2, ViewChild, ViewContainerRef, ElementRef
+} from '@angular/core';
 import { MicroFrontendService } from '../../services/micro-frontend.service';
 import { ApiCallService } from '../../services/api-call.service';
 import { LocaleService } from '../services/locale.service';
 import { environment } from '../../environments/environment';
 import { loadRemoteModule } from '@angular-architects/native-federation';
+import { eventBus } from '../../../../shared/event-bus'; 
 
 @Component({
   selector: 'app-main',
@@ -50,6 +54,17 @@ export class MainComponent implements OnInit, OnDestroy {
   async ngOnInit() {
     this.renderer.addClass(document.body, 'light');
 
+    eventBus.on('vueToAngular', (data: any) => {
+      console.log('📩 Received from Vue Remote (Event Bus):', data);
+      alert(`Event Bus Message from Vue: ${data.message}`);
+    });
+
+    window.addEventListener('vueToAngularCustom', (event: Event) => {
+      const customEvent = event as CustomEvent;
+      console.log('📨 Received from Vue (Custom Event):', customEvent.detail);
+      alert(`Custom Event from Vue: ${customEvent.detail}`);
+    });
+
     window.addEventListener('addParagraphToHost', (event: Event) => {
       const customEvent = event as CustomEvent;
       this.customEventText.push(customEvent.detail);
@@ -80,80 +95,61 @@ export class MainComponent implements OnInit, OnDestroy {
       this.vueUnmount = null;
     }
 
+    eventBus.off('vueToAngular'); 
+    window.removeEventListener('vueToAngularCustom', (event: Event) => {});
     window.removeEventListener('addParagraphToHost', (event: Event) => {});
   }
 
   async loadRemoteApps() {
-    
-    try {
-      await this.loadReactApp();
-    } catch (err) {
-      console.warn('React remote not available, continuing without it:', err);
-    }
+    try { await this.loadReactApp(); } 
+    catch (err) { console.warn('React remote not available:', err); }
 
-    
-    try {
-      await this.loadVueApp();
-    } catch (err) {
-      console.warn('Vue remote failed to mount:', err);
-    }
+    try { await this.loadVueApp(); } 
+    catch (err) { console.warn('Vue remote failed to mount:', err); }
 
-    
     try {
       if (this.user && this.user.isFirstAppVisible) {
         const remoteAppOneModule = await this.microFrontendService.loadRemoteComponent(
-          environment.remoteApps.remote1.port,
-          environment.remoteApps.remote1.name
+          environment.remoteApps.remote1.port, environment.remoteApps.remote1.name
         );
         this.remoteAppOneContainer.clear();
         this.remoteAppOneComponentRef = this.remoteAppOneContainer.createComponent(remoteAppOneModule.MicroComponent);
         this.remoteAppOneComponentRef.changeDetectorRef.detectChanges();
       }
-    } catch (e) {
-      console.warn('Failed loading remote-app-one:', e);
-    }
+    } catch (e) { console.warn('Failed loading remote-app-one:', e); }
 
     try {
       if (this.user && this.user.isSecondAppVisible) {
         const remoteAppTwoModule = await this.microFrontendService.loadRemoteComponent(
-          environment.remoteApps.remote2.port,
-          environment.remoteApps.remote2.name
+          environment.remoteApps.remote2.port, environment.remoteApps.remote2.name
         );
         this.remoteAppTwoContainer.clear();
         this.remoteAppTwoComponentRef = this.remoteAppTwoContainer.createComponent(remoteAppTwoModule.MicroComponent);
         this.remoteAppTwoComponentRef.changeDetectorRef.detectChanges();
       }
-    } catch (e) {
-      console.warn('Failed loading remote-app-two:', e);
-    }
+    } catch (e) { console.warn('Failed loading remote-app-two:', e); }
 
     try {
       if (this.user && this.user.isThirdAppVisible) {
         const remoteAppThreeModule = await this.microFrontendService.loadRemoteComponent(
-          environment.remoteApps.remote3.port,
-          environment.remoteApps.remote3.name
+          environment.remoteApps.remote3.port, environment.remoteApps.remote3.name
         );
         this.remoteAppThreeContainer.clear();
         this.remoteAppThreeComponentRef = this.remoteAppThreeContainer.createComponent(remoteAppThreeModule.MicroComponent);
         this.remoteAppThreeComponentRef.changeDetectorRef.detectChanges();
       }
-    } catch (e) {
-      console.warn('Failed loading remote-app-three:', e);
-    }
+    } catch (e) { console.warn('Failed loading remote-app-three:', e); }
 
     try {
       if (this.user && this.user.isFourthAppVisible) {
         const remoteAppFourModule = await this.microFrontendService.loadRemoteComponent(
-          environment.remoteApps.remote4.port,
-          environment.remoteApps.remote4.name
+          environment.remoteApps.remote4.port, environment.remoteApps.remote4.name
         );
         this.remoteAppFourContainer.clear();
         this.remoteAppFourComponentRef = this.remoteAppFourContainer.createComponent(remoteAppFourModule.MicroComponent);
         this.remoteAppFourComponentRef.changeDetectorRef.detectChanges();
       }
-    } catch (e) {
-      console.warn('Failed loading remote-app-four:', e);
-    }
+    } catch (e) { console.warn('Failed loading remote-app-four:', e); }
   }
 
   async loadReactApp() {
@@ -176,12 +172,10 @@ export class MainComponent implements OnInit, OnDestroy {
     );
   }
 
-  
   private async loadVueApp() {
     const vueRemote = await loadRemoteModule({
       remoteName: 'vueRemoteApp',
       exposedModule: './mount',
-     
       remoteEntry: 'http://localhost:3003/remoteEntry.json'
     });
 
@@ -190,9 +184,23 @@ export class MainComponent implements OnInit, OnDestroy {
 
     containerEl.innerHTML = '';
     vueRemote.mount(containerEl, { title: 'Hello from Angular Host 👋' });
-    this.vueUnmount = () => {
-      try { vueRemote.unmount(); } catch {}
-    };
+    this.vueUnmount = () => { try { vueRemote.unmount(); } catch {} };
+
+    setTimeout(() => {
+      eventBus.emit('angularToVue', { message: 'Hello from Angular Host 🚀' });
+    }, 1000);
+
+    setTimeout(() => {
+      window.dispatchEvent(
+        new CustomEvent('addParagraphToRemote', { detail: '📡 Hello Vue! From Angular via Custom Event 🚀' })
+      );
+    }, 1500);
+  }
+
+  sendMessageToVue() {
+    const payload = { message: '📡 Manual message from Angular Host' };
+    console.log('[Angular → Vue]:', payload);
+    eventBus.emit('angularToVue', payload);
   }
 
   updateGreeting(): void {
@@ -212,7 +220,9 @@ export class MainComponent implements OnInit, OnDestroy {
   }
 
   customEventToRemote() {
-    window.dispatchEvent(new CustomEvent('addParagraphToRemote', { detail: "CustomEvent: This text has been generated from host app!" }));
+    window.dispatchEvent(new CustomEvent('addParagraphToRemote', { 
+      detail: "CustomEvent: This text has been generated from host app!" 
+    }));
   }
 
   triggerApiCallToRemote(id: string) {
@@ -227,9 +237,7 @@ export class MainComponent implements OnInit, OnDestroy {
 
   onChangeFormat(event: any) {
     this.selectedFormat = event.target.value;
-    if (this.selectedFormat === 'userPreference') {
-      this.markDefaultStar();
-    }
+    if (this.selectedFormat === 'userPreference') this.markDefaultStar();
   }
 
   private markDefaultStar() {
@@ -239,7 +247,6 @@ export class MainComponent implements OnInit, OnDestroy {
       { app: 'remoteAppTwo', order: this.getOrder(2) },
       { app: 'remoteAppThree', order: this.getOrder(3) }
     ];
-
     const firstApp = orders.reduce((min, curr) => (curr.order < min.order ? curr : min), orders[0]);
     window.dispatchEvent(new CustomEvent('setDefaultStarred', { detail: { app: '', starred: false } }));
     window.dispatchEvent(new CustomEvent('setDefaultStarred', { detail: { app: firstApp.app, starred: true } }));
@@ -247,12 +254,7 @@ export class MainComponent implements OnInit, OnDestroy {
 
   getOrder(index: number): number {
     if (this.selectedFormat === 'userPreference') {
-      const orderMap: Record<number, number> = {
-        1: 2,
-        2: 3,
-        3: 1,
-        4: 4
-      };
+      const orderMap: Record<number, number> = { 1: 2, 2: 3, 3: 1, 4: 4 };
       return orderMap[index];
     }
     return index;
